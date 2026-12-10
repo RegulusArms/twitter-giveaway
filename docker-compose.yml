@@ -1,0 +1,21 @@
+# The giveaway wheel as a normal web page: http://localhost:8787
+#   docker compose up -d      (start; restarts with Docker)
+#   docker compose down       (stop; the extension falls back to its own wheel tab)
+# Files are mounted from this folder, so edits show up on refresh.
+services:
+  wheel:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8787:80"   # this computer only
+    volumes:
+      - ./server/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./wheel.html:/srv/wheel.html:ro
+      - ./src:/srv/src:ro
+      - ./icons:/srv/icons:ro
+    mem_limit: 64m
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "2"

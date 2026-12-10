@@ -1,0 +1,7 @@
+# Serves the giveaway wheel as a normal web page at http://localhost:8787
+:80 {
+	root * /srv
+	rewrite / /wheel.html
+	file_server
+	header Cache-Control "no-cache"
+}

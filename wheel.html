@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Giveaway Wheel</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="src/wheel.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <aside id="rules" aria-label="Giveaway rules">
+      <div class="side-head">
+        <div class="side-title">Giveaway rules</div>
+        <button id="hideRules" class="ghost small" title="Hide rules">Hide ◂</button>
+      </div>
+      <div class="side-body">
+        <div id="post" class="post"></div>
+        <div id="elig" class="elig"></div>
+        <div id="counts" class="counts"></div>
+        <div id="form"></div>
+      </div>
+      <div class="side-foot"><button class="primary wide" id="doneRules">Done, show the wheel 🎡</button></div>
+    </aside>
+
+    <main>
+      <button id="showRules" class="ghost floating">⚙ Rules</button>
+      <button id="updateEntries" class="ghost floating-right" hidden>↻ New entries collected · Update entries</button>
+      <div class="headline">
+        <div class="eyebrow">🎁 Giveaway</div>
+        <h1 id="title">Spin to pick a winner</h1>
+        <div id="summary" class="summary"></div>
+      </div>
+
+      <div class="stage" id="stage">
+        <canvas id="wheel"></canvas>
+        <div class="pointer" id="pointer"></div>
+        <button id="hub" class="hub" title="Spin (space)">SPIN</button>
+      </div>
+
+      <div class="controls">
+        <label>Spin length <input type="number" data-k="spinSeconds" min="2" max="120" step="1"> sec</label>
+        <label>Winners <input type="number" data-k="winners" min="1" max="100"></label>
+        <label>Sound <select data-k="soundStyle"><option value="off">Off</option><option value="classic">Classic</option><option value="gameshow">Game show beeps</option></select></label>
+        <button class="primary big" id="spinBtn">Spin the wheel</button>
+      </div>
+      <div class="status" id="status"></div>
+      <div class="winners" id="winners"></div>
+    </main>
+  </div>
+
+  <div class="reveal" id="reveal" hidden>
+    <div class="card">
+      <div class="rank" id="rRank">Winner</div>
+      <div class="ring"><img id="rImg" alt=""></div>
+      <div class="rname" id="rName"></div>
+      <a class="rhandle" id="rHandle" target="_blank" rel="noopener"></a>
+      <div class="rmeta" id="rMeta"></div>
+      <blockquote id="rQuote"></blockquote>
+      <div class="rwarn" id="rWarn"></div>
+      <div class="ractions">
+        <button id="rReroll" class="ghost">Reroll this winner</button>
+        <button id="rNext" class="primary">Spin for next winner</button>
+        <button id="rClose" class="ghost">Close</button>
+      </div>
+    </div>
+  </div>
+  <canvas id="confetti"></canvas>
+
+  <script src="src/page-storage.js"></script>
+  <script src="src/parse.js"></script>
+  <script src="src/rules.js"></script>
+  <script src="src/session.js"></script>
+  <script src="src/rules-form.js"></script>
+  <script src="src/wheel.js"></script>
+</body>
+</html>

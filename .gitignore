@@ -1,0 +1,42 @@
+# Giveaway data exports (entrant names, handles, locations)
+*.csv
+*.tsv
+*.xlsx
+exports/
+winners*.txt
+entrants*.json
+*-backup.json
+
+# Packed extension builds and signing keys
+*.crx
+*.pem
+*.zip
+
+# Secrets and local config
+.env
+.env.*
+*.key
+secrets*
+credentials*
+.claude/settings.local.json
+
+# Docker / Caddy runtime data
+server/data/
+server/config/
+docker-compose.override.yml
+
+# Logs
+*.log
+logs/
+
+# Editor / OS files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies (if any get added later)
+node_modules/
